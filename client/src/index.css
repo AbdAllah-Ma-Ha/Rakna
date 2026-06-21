@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+@import "tailwindcss";
+
+* { font-family: 'Tajawal', sans-serif; box-sizing: border-box; }
+
+body {
+  direction: rtl;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ══ Light Mode — هوية ركنة (أزرق + رمادي فاتح) ══ */
+:root, [data-theme="light"] {
+  --bg:         #E6EDF8;
+  --surface:    #FFFFFF;
+  --surface-2:  #EEF2FA;
+  --border:     #D6E0F0;
+  --border-2:   #E6EDF8;
+  --text:       #0F224D;
+  --text-2:     #4A5A78;
+  --text-3:     #8A96AC;
+  --primary:    #0F224D;
+  --primary-h:  #0A1838;
+  --primary-l:  #E6EDF8;
+  --primary-b:  #B8C6E0;
+  --success:    #2F8F5B;
+  --error:      #D14343;
+  --warning:    #C98A1C;
+  --nav-bg:     #FFFFFF;
+  --nav-border: #D6E0F0;
+  --input-bg:   #E6EDF8;
+  --card-shadow:0 1px 3px rgba(15,34,77,0.08);
+}
+
+/* ══ Dark Mode — هوية ركنة ══ */
+[data-theme="dark"] {
+  --bg:         #0A1530;
+  --surface:    #0F224D;
+  --surface-2:  #16305F;
+  --border:     #213D70;
+  --border-2:   #16305F;
+  --text:       #E6EDF8;
+  --text-2:     #A8B7D4;
+  --text-3:     #7587AC;
+  --primary:    #4A6BB8;
+  --primary-h:  #3A5798;
+  --primary-l:  #16305F;
+  --primary-b:  #2A4A8A;
+  --success:    #3FAE78;
+  --error:      #E8615F;
+  --warning:    #E0A53A;
+  --nav-bg:     #0F224D;
+  --nav-border: #213D70;
+  --input-bg:   #16305F;
+  --card-shadow:0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ══ High Contrast ══ */
+[data-contrast="true"][data-theme="light"] {
+  --text:   #000000;
+  --text-2: #1a1a1a;
+  --border: #000000;
+}
+[data-contrast="true"][data-theme="dark"] {
+  --text:   #FFFFFF;
+  --text-2: #F0F0F0;
+  --border: #FFFFFF;
+}
+
+/* ══ Scrollbar ══ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ══ Autofill ══ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset;
+  -webkit-text-fill-color: var(--text);
+  transition: background-color 5000s;
+}
+
+/* ══ Leaflet Fix ══ */
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+  position: absolute !important;
+  left: 0; top: 0;
+}
+.leaflet-container { overflow: hidden; outline: none; }
+.leaflet-marker-pane,
+.leaflet-tooltip-pane,
+.leaflet-popup-pane {
+  position: absolute !important;
+  top: 0; left: 0; width: 100%; height: 100%;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12) !important;
+  padding: 0 !important;
+}
+.leaflet-popup-content { margin: 14px 16px !important; direction: rtl; }
+.leaflet-popup-tip-container { display: none; }
